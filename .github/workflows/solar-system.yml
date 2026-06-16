@@ -24,4 +24,10 @@ jobs:
               run: npm install
             - name: Run Unit tests
               run: npm test
+            - name: Archive test results
+              # if: always()
+              uses: actions/upload-artifact@v3
+              with:
+                name: unit-test-results
+                path: test-results.xml
               
